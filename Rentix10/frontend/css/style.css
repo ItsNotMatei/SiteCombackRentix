@@ -26,7 +26,8 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    align-items: center;
+    align-items: center; /* Centrează vertical elementele */
+    justify-content: space-between; /* Împinge logo-ul în stânga și butoanele în dreapta */
     gap: 20px;
     padding: 0 20px;
 }
@@ -80,6 +81,81 @@ nav a {
 
 .btn.dark { background: var(--primary); color: white; }
 .btn.outline { background: white; border: 1px solid #ddd; color: var(--primary); }
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #555;
+}
+
+/* meniul ascuns */
+.dropdown {
+    position: relative; /* Aceasta este ancora! */
+    display: inline-block; /* Menține butonul în rând cu restul textului */
+}
+.dropdown-menu {
+    display: none; /* Schimbăm din opacitate în display pentru control total */
+    position: absolute; /* IMPORTANT: îl scoate din fluxul normal al paginii */
+    top: 100%; /* Îl poziționează exact sub buton */
+    left: 0;
+    min-width: 250px;
+    background-color: white; /* Fundal solid ca să nu se vadă textul de dedesubt */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15); /* Umbră pentru vizibilitate */
+    z-index: 9999; /* Îl aduce deasupra tuturor elementelor (hero, texte, imagini) */
+    margin-top: 5px;
+}
+
+.dropdown-menu.active {
+    display: block; /* Apare doar când are clasa active */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Scrollbar pentru lista de categorii dacă e prea lungă */
+.dropdown-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* search input din dropdown */
+.dropdown-search {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* lista */
+.dropdown-list label {
+    display: block;
+    padding: 5px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.dropdown-list label:hover {
+    background: #f1f3f4;
+    border-radius: 6px;
+}
+
+
+/* grupuri */
+.cat-group {
+    font-weight: 700;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #444;
+}
 
 /* HERO SECTION */
 .hero {
@@ -225,7 +301,7 @@ nav a {
 .badge.rent { background: #00bfa5; }
 .badge.sale { background: #ff5252; }
 
-.card-info {: 15px; }
+.card-info {padding: 15px; }
 .card-info h4 {
     margin: 0 0 8px 0;
     font-size: 16px;
@@ -329,4 +405,37 @@ nav a {
     font-size: 13px;
     color: #777;
     line-height: 1.4;
+}
+.fab-button {
+    text-decoration: none;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 10001;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* Efect de hover (opțional, dar arată bine) */
+.fab-button:hover {
+    transform: scale(1.1); /* Se mărește puțin când pui mouse-ul pe el */
+    background-color: var(--accent); /* Se schimbă în verdele mai deschis */
+}
+
+/* Centrare optică pentru plus */
+.fab-button span {
+    line-height: 0;
+    margin-bottom: 4px; /* Ajustare mică pentru a centra vizual simbolul + */
 }
